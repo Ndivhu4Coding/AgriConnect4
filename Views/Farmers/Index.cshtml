@@ -1,0 +1,123 @@
+﻿@model IEnumerable<AgriConnect4.Models.Farmer>
+
+@{
+    ViewData["Title"] = "Farmers";
+}
+
+<div class="index-page">
+    <div class="header">
+        <h1>👩‍🌾 Farmers</h1>
+        <a asp-action="Create" class="btn-primary">➕ Add New Farmer</a>
+    </div>
+
+    <div class="table-container">
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.First().FullName)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().Email)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().UserId)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.FullName)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                        <td>@Html.DisplayFor(modelItem => item.UserId)</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn-link">Edit</a>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn-link">Details</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn-link btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    body {
+        font-family: 'Segoe UI', 'Poppins', sans-serif;
+        background-color: #f0fdf4;
+        color: #1b4332;
+        margin: 40px;
+    }
+
+    .index-page {
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+        .header h1 {
+            font-size: 2rem;
+            margin: 0;
+        }
+
+    .btn-primary {
+        background-color: #2d6a4f;
+        color: white;
+        padding: 10px 20px;
+        font-weight: 600;
+        border: none;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: background 0.3s;
+    }
+
+        .btn-primary:hover {
+            background-color: #1b4332;
+        }
+
+    .table-container {
+        background-color: #ffffff;
+        padding: 20px 30px;
+        border-radius: 16px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .styled-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .styled-table th, .styled-table td {
+            text-align: left;
+            padding: 14px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .styled-table th {
+            background-color: #d8f3dc;
+            font-weight: 700;
+        }
+
+    .btn-link {
+        margin-right: 12px;
+        color: #2d6a4f;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+
+    .btn-danger {
+        color: #d00000;
+    }
+
+        .btn-danger:hover {
+            text-decoration: underline;
+        }
+</style>

@@ -1,0 +1,135 @@
+﻿@model IEnumerable<AgriConnect4.Models.Product>
+
+@{
+    ViewData["Title"] = "My Products";
+}
+
+<div class="header">
+    <div class="logo">🌿 AgriConnect</div>
+    <h1>My Products</h1>
+    <p class="description">Here are the products you have added.</p>
+</div>
+
+<p class="create-button">
+    <a asp-action="Create">+ Add New Product</a>
+</p>
+
+<table class="styled-table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.Category)</th>
+            <th>@Html.DisplayNameFor(model => model.Description)</th>
+            <th>@Html.DisplayNameFor(model => model.Price)</th>
+            <th>@Html.DisplayNameFor(model => model.Quantity)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Category)</td>
+                <td>@Html.DisplayFor(modelItem => item.Description)</td>
+                <td>@Html.DisplayFor(modelItem => item.Price)</td>
+                <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- CSS Styles -->
+<style>
+    body {
+        font-family: 'Segoe UI', 'Poppins', sans-serif;
+        background-color: #d4e9d6;
+        color: #2d6a4f;
+        margin: 40px;
+    }
+
+    .header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .logo {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #2d6a4f;
+        margin-bottom: 5px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        color: #1b4332;
+    }
+
+    .filter-section {
+        margin-bottom: 20px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .create-button a {
+        background-color: #2d6a4f;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        transition: background-color 0.3s ease;
+    }
+
+        .create-button a:hover {
+            background-color: #1b4332;
+        }
+
+    .styled-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+        .styled-table th, .styled-table td {
+            padding: 15px 20px;
+            text-align: left;
+        }
+
+        .styled-table thead {
+            background-color: #2d6a4f;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .styled-table tbody tr {
+            border-bottom: 1px solid #d0e2cd;
+            transition: background 0.2s;
+        }
+
+            .styled-table tbody tr:hover {
+                background-color: #e6f4ea;
+            }
+
+        .styled-table a {
+            color: #1b4332;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+            .styled-table a:hover {
+                text-decoration: underline;
+            }
+</style>

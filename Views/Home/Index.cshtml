@@ -1,0 +1,91 @@
+﻿@{
+    ViewData["Title"] = "Home page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #2d6a4f; /* Background color */
+    }
+
+    .hero {
+        background-color: #ffffff;
+        padding: 60px 20px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        margin-top: 40px;
+    }
+
+        .hero h1 {
+            color: #2d6a4f;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #6b705c;
+            font-size: 1.2rem;
+        }
+
+        .hero .btn {
+            background-color: #2d6a4f;
+            color: white;
+            margin-top: 20px;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            border: none;
+        }
+
+    .features {
+        margin-top: 60px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+    }
+
+    .feature-box {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+        width: 280px;
+        text-align: center;
+    }
+
+        .feature-box h4 {
+            color: #386641;
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            color: #5e5e5e;
+        }
+</style>
+
+<div class="container">
+    <div class="hero">
+        <h1>Welcome to AgriConnect</h1>
+        <p>Your trusted platform for managing and selling your farm products.</p>
+
+        <a class="btn" asp-controller="Products" asp-action="Index">View Products</a>
+        <a class="btn btn-danger" asp-controller="Products" asp-action="Delete" asp-route-id="1">Delete a Product</a>
+    </div>
+
+    <div class="features">
+        <div class="feature-box">
+            <h4>Sell Products</h4>
+            <p>Farmers can easily list and manage agricultural products.</p>
+        </div>
+        <div class="feature-box">
+            <h4>Track Inventory</h4>
+            <p>Keep records of your stock and availability.</p>
+        </div>
+        <div class="feature-box">
+            <h4>Support Team</h4>
+            <p>Get assistance from our team of agricultural advisors.</p>
+        </div>
+    </div>
+</div>

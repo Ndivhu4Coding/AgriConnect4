@@ -1,0 +1,156 @@
+﻿@model AgriConnect4.Models.Product
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="create-page">
+    <div class="form-header">
+        <h1>🌿 Create Product</h1>
+        <p>Fill in the details below to add a new product.</p>
+    </div>
+
+    <form asp-action="Create" class="product-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger summary"></div>
+
+        <label asp-for="Name"></label>
+        <input asp-for="Name" placeholder="Enter product name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+
+        <label asp-for="Category"></label>
+        <input asp-for="Category" placeholder="Enter category" />
+        <span asp-validation-for="Category" class="text-danger"></span>
+
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" placeholder="Enter description"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+
+        <label asp-for="Price"></label>
+        <input asp-for="Price" type="number" step="0.01" placeholder="Enter price" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+
+        <label asp-for="Quantity"></label>
+        <input asp-for="Quantity" type="number" placeholder="Enter quantity" />
+        <span asp-validation-for="Quantity" class="text-danger"></span>
+
+        <label asp-for="FarmerId">Farmer ID</label>
+        <input asp-for="FarmerId" placeholder="Enter Farmer ID" />
+        <span asp-validation-for="FarmerId" class="text-danger"></span>
+
+        <button type="submit">+ Create Product</button>
+    </form>
+
+    <div class="back-link">
+        <a asp-action="Index">← Back to Product List</a>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<style>
+    body {
+        font-family: 'Segoe UI', 'Poppins', sans-serif;
+        background-color: #d4e9d6;
+        color: #2d6a4f;
+        margin: 40px;
+    }
+
+    .create-page {
+        max-width: 600px;
+        margin: auto;
+        background: #ffffff;
+        padding: 30px 40px;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-header h1 {
+        font-size: 2rem;
+        color: #1b4332;
+        margin-bottom: 0.2em;
+    }
+
+    .form-header p {
+        font-size: 1rem;
+        margin-bottom: 20px;
+        color: #4b604f;
+    }
+
+    .product-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+        .product-form label {
+            font-weight: 600;
+            color: #2d6a4f;
+            margin-bottom: 5px;
+        }
+
+        .product-form input,
+        .product-form textarea {
+            padding: 10px 12px;
+            border: 1px solid #b7d3c0;
+            border-radius: 10px;
+            font-size: 1rem;
+            background-color: #f8fdf5;
+            transition: border 0.3s;
+        }
+
+            .product-form input:focus,
+            .product-form textarea:focus {
+                outline: none;
+                border-color: #2d6a4f;
+                box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.2);
+            }
+
+        .product-form textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .product-form button {
+            background-color: #2d6a4f;
+            color: white;
+            font-weight: 600;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+            .product-form button:hover {
+                background-color: #1b4332;
+            }
+
+    .summary {
+        font-size: 0.95rem;
+        margin-bottom: 15px;
+    }
+
+    .text-danger {
+        color: #c0392b;
+        font-size: 0.85rem;
+    }
+
+    .back-link {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+        .back-link a {
+            color: #2d6a4f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+            .back-link a:hover {
+                text-decoration: underline;
+            }
+</style>
